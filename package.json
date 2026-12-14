@@ -1,0 +1,25 @@
+{
+  "name": "apick-batch-geocoder",
+  "version": "1.0.0",
+  "description": "주소 좌표 변환기 — 주소 CSV 를 경도·위도와 PNU 로 바꾸고 개별공시지가까지 붙여 지도·분석용 데이터로 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "batch-geocoder": "bin/batch-geocoder.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/batch-geocoder.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "geocode",
+    "csv"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

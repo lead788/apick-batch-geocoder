@@ -1,0 +1,69 @@
+{
+  "id": "apick-batch-geocoder",
+  "bin": "batch-geocoder",
+  "title": "주소 좌표 변환기",
+  "description": "주소 CSV 를 경도·위도와 PNU 로 바꾸고 개별공시지가까지 붙여 지도·분석용 데이터로 만듭니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "주소",
+    "alias": [],
+    "normalize": "trim"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/geocode",
+      "params": {
+        "address": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "정제 주소",
+      "path": [
+        "refinedAddress",
+        "address"
+      ]
+    },
+    {
+      "name": "경도",
+      "path": [
+        "point.x"
+      ]
+    },
+    {
+      "name": "위도",
+      "path": [
+        "point.y"
+      ]
+    },
+    {
+      "name": "PNU",
+      "path": [
+        "pnu"
+      ]
+    },
+    {
+      "name": "법정동코드",
+      "path": [
+        "bjdongCode"
+      ]
+    },
+    {
+      "name": "공시지가(원/㎡)",
+      "path": [
+        "jiga"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "고시월",
+      "path": [
+        "gosiDate"
+      ]
+    }
+  ]
+}
